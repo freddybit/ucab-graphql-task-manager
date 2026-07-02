@@ -89,11 +89,11 @@ export class TasksRepository implements ITaskRepository {
 
   updateTask(id: number, input: UpdateTaskInput): Task | undefined {
     const json = this.readFile();
-    const taskIndex = json.tasks.findIndex((t) => t.idTask === input.idTask);
+    const taskIndex = json.tasks.findIndex((t) => t.idTask === id);
 
     if (taskIndex === -1)
       throw new NotFoundException(
-        `AVISO: No se encontró la tarea con ID ${input.idTask}`,
+        `AVISO: No se encontró la tarea con ID ${id}`,
       );
 
     const existingTask = json.tasks[taskIndex];

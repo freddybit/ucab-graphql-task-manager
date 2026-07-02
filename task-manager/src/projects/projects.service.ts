@@ -1,19 +1,13 @@
 import {
   Injectable,
-  OnModuleInit,
   NotFoundException,
   BadRequestException,
 } from '@nestjs/common';
 import { CreateProjectInput } from './dto/create-project.input';
 import { UpdateProjectInput } from './dto/update-project.input';
 import { Project } from './entities/project.entity';
-import { ProjectFile } from './interfaces/project-file.interface';
 import { ProjectsRepository } from './projects.repository';
 
-/**
- * @author Freddy Fernández <fafernandez.24@est.ucab.edu.ve>
- * @description Service class for managing projects, including file operations for data persistence.
- */
 @Injectable()
 export class ProjectsService {
   private readonly projectRepository: ProjectsRepository;
