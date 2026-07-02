@@ -34,10 +34,10 @@ type Mutation {
   createUser(createUserInput: CreateUserInput!): User!
   removeProject(id: Int!): Boolean!
   removeTask(id: Int!): Boolean!
-  removeUser(id: Int!): User!
+  removeUser(id: Int!): Boolean!
   updateProject(id: Int!, updateProjectInput: UpdateProjectInput!): Project!
   updateTask(id: Int!, updateTaskInput: UpdateTaskInput!): Task!
-  updateUser(updateUserInput: UpdateUserInput!): User!
+  updateUser(id: Int!, updateUserInput: UpdateUserInput!): User!
 }
 
 type Project {
@@ -73,11 +73,11 @@ enum TaskStatus {
   BACKLOG
   DONE
   IN_PROGRESS
+  PENDING
   TO_DO
 }
 
 input UpdateProjectInput {
-  idProject: ID!
   projectDescription: String!
   projectName: String!
 }
@@ -86,7 +86,6 @@ input UpdateTaskInput {
   createdDate: DateTime!
   description: String!
   idProject: Int!
-  idTask: ID!
   idUser: Int!
   status: TaskStatus!
   tags: [String!]!
@@ -95,7 +94,6 @@ input UpdateTaskInput {
 
 input UpdateUserInput {
   email: String!
-  idUser: ID!
   lastName: String
   name: String
   phone: String
