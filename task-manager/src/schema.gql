@@ -7,37 +7,10 @@ input CreateProjectInput {
   projectName: String!
 }
 
-input CreateTaskInput {
-  description: String
-  idProject: Int!
-  idUser: Int!
-  status: TaskStatus!
-  tags: [String!]
-  title: String!
-}
-
-input CreateUserInput {
-  email: String!
-  lastName: String!
-  name: String!
-  phone: String
-}
-
-"""
-A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
-"""
-scalar DateTime
-
 type Mutation {
   createProject(createProjectInput: CreateProjectInput!): Project!
-  createTask(createTaskInput: CreateTaskInput!): Task!
-  createUser(createUserInput: CreateUserInput!): User!
   removeProject(id: Int!): Boolean!
-  removeTask(id: Int!): Boolean!
-  removeUser(id: Int!): Boolean!
-  updateProject(id: Int!, updateProjectInput: UpdateProjectInput!): Project!
-  updateTask(id: Int!, updateTaskInput: UpdateTaskInput!): Task!
-  updateUser(id: Int!, updateUserInput: UpdateUserInput!): User!
+  updateProject(updateProjectInput: UpdateProjectInput!): String!
 }
 
 type Project {
@@ -49,60 +22,10 @@ type Project {
 type Query {
   project(id: Int!): Project!
   projects: [Project!]!
-  task(id: Int!): Task!
-  tasks: [Task!]!
-  user(id: Int!): User!
-  users: [User!]!
-}
-
-type Task {
-  createdDate: DateTime!
-  description: String!
-  idProject: Int!
-  idTask: ID!
-  idUser: Int!
-  project: Project!
-  status: TaskStatus!
-  tags: [String!]!
-  title: String!
-  user: User!
-}
-
-"""The status of a task"""
-enum TaskStatus {
-  BACKLOG
-  DONE
-  IN_PROGRESS
-  PENDING
-  TO_DO
 }
 
 input UpdateProjectInput {
-  projectDescription: String!
-  projectName: String!
-}
-
-input UpdateTaskInput {
-  createdDate: DateTime!
-  description: String!
-  idProject: Int!
-  idUser: Int!
-  status: TaskStatus!
-  tags: [String!]!
-  title: String!
-}
-
-input UpdateUserInput {
-  email: String!
-  lastName: String
-  name: String
-  phone: String
-}
-
-type User {
-  email: String!
-  idUser: ID!
-  lastName: String!
-  name: String!
-  phone: String
+  idProject: ID! = 0
+  projectDescription: String! = ""
+  projectName: String! = ""
 }

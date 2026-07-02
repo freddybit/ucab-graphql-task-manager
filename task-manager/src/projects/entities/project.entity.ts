@@ -2,12 +2,14 @@ import { ObjectType, Field, Int, ID } from '@nestjs/graphql';
 
 @ObjectType()
 export class Project {
+
   @Field(() => ID)
-  idProject!: number;
+  idProject: number = 0;
 
   @Field(() => String)
-  projectName!: string;
+  projectName: string = '';
 
   @Field(() => String)
-  projectDescription!: string;
+  projectDescription: string = '';
+
 }

@@ -3,8 +3,6 @@ import { GraphQLModule } from '@nestjs/graphql';
 import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
 import { join } from 'path/win32';
 import { ProjectsModule } from './projects/projects.module';
-import { UsersModule } from './users/users.module';
-import { TasksModule } from './tasks/tasks.module';
 
 @Module({
   imports: [
@@ -15,9 +13,9 @@ import { TasksModule } from './tasks/tasks.module';
       playground: true,
     }),
     ProjectsModule,
-    UsersModule,
-    TasksModule,
   ],
   providers: [],
 })
+
 export class AppModule {}
+ 
